@@ -1,0 +1,32 @@
+# Original copyrighted game files — NEVER commit these!
+*.iso
+*.ISO
+*.bin
+*.cue
+*.exe
+*.EXE
+*.dll
+*.DLL
+*.cat
+*.ssm
+*.SSM
+*.stx
+*.STX
+*.zon
+*.ZON
+*.rcs
+*.chm
+*.wav
+
+# Local working folders
+RC_Daredevil/
+RC_Daredevil_HD_CN/
+input/
+output/
+dist/
+build/
+__pycache__/
+*.pyc
+*.pyo
+.DS_Store
+Thumbs.db
