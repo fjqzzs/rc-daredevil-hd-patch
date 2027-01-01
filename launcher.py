@@ -83,9 +83,10 @@ class App(tk.Tk):
         ttk.Checkbutton(opt, text="1080p HD Borderless", variable=self.hd_var).pack(side="left", padx=8)
 
         btns = ttk.Frame(self)
-        btns.pack(fill="x", padx=14, pady=12)
-        ttk.Button(btns, text="Apply Patch Only", command=lambda: self.run(launch=False)).pack(side="left", expand=True, fill="x", padx=(0, 6))
-        ttk.Button(btns, text="Apply & Launch Game", command=lambda: self.run(launch=True)).pack(side="left", expand=True, fill="x", padx=(6, 0))
+        btns.pack(fill="x", padx=14, pady=(12, 4))
+        ttk.Button(btns, text="Apply Patch Only", command=lambda: self.run(launch=False)).pack(side="left", expand=True, fill="x", padx=(0, 4))
+        ttk.Button(btns, text="Apply & Launch HD", command=lambda: self.run(launch=True)).pack(side="left", expand=True, fill="x", padx=4)
+        ttk.Button(btns, text="Launch Original", command=self.launch_orig).pack(side="left", expand=True, fill="x", padx=(4, 0))
 
         ttk.Label(self, textvariable=self.status_var, foreground="#245").pack(anchor="w", padx=14, pady=(10, 4))
         ttk.Label(
@@ -125,6 +126,15 @@ class App(tk.Tk):
         except Exception as e:
             self.status_var.set("Error.")
             messagebox.showerror("Patch Failed", str(e))
+
+    def launch_orig(self):
+        src = self.input_var.get().strip()
+        if not src or not os.path.isdir(src) or not os.path.exists(os.path.join(src, "RC Daredevil.exe")):
+            messagebox.showwarning("Original Folder Required", "Select an extracted original game folder containing RC Daredevil.exe.")
+            return
+        self.withdraw()
+        launch_game(src)
+        self.deiconify()
 
 
 if __name__ == "__main__":
