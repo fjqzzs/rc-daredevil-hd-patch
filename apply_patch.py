@@ -143,6 +143,14 @@ def patch_exe_safe(exe_path, hd_mode=True):
         changed += 1
         print(f"  [exe] cleared defunct URL http://www.sunstorm.net at {pos:#x}")
 
+    # 1b. Instant clean exit at 0x44c9e (skip 30-second empty InterfaceQuit2/3/4 promo splash wait)
+    quit_sig = bytes.fromhex("8b16508bceff9228020000e89d03ffff")
+    quit_epilogue = bytes.fromhex("8d4c241c")
+    if data[0x44c93:0x44ca3] == quit_sig and data[0x44d4f:0x44d53] == quit_epilogue:
+        data[0x44c9e:0x44cad] = bytes.fromhex("8b168bceff9250020000e9a2000000")
+        changed += 1
+        print("  [exe] patched instant-quit (skip InterfaceQuit2/3/4 30s splash)")
+
     # 2. Optional 1920x1080 core patches
     if hd_mode:
         try_patch(0x3635f, "80020000", "80070000", "ClipCursor width 640->1920")
